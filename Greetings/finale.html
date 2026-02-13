@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Comic Sans MS', cursive;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            overflow: hidden;
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 25px;
+            max-width: 550px;
+            width: 95%;
+            box-shadow: 0 0 25px rgba(0, 0, 0, .3);
+            text-align: center;
+            animation: pop .5s ease;
+        }
+
+        @keyframes pop {
+            from { transform: scale(.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            color: #ff4b6e;
+            font-size: 1.5em; /* Responsive font size */
+        }
+
+        button {
+            background: #ff4b6e;
+            color: white;
+            border: none;
+            padding: 15px 25px; /* Larger padding for easier tapping on mobile */
+            border-radius: 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: .3s;
+            min-width: 120px; /* Minimum width for touch targets */
+        }
+
+        button:hover {
+            background: #ff1f4d;
+            transform: scale(1.05);
+        }
+
+        .cat {
+            width: 140px;
+            border-radius: 15px;
+            margin: 10px 0;
+        }
+
+        /* Mobile-specific adjustments */
+        @media (max-width: 600px) {
+            .card {
+                padding: 20px; /* Reduced padding for smaller screens */
+                width: 98%; /* Slightly wider on very small screens */
+            }
+            h1 {
+                font-size: 1.3em; /* Smaller font on mobile */
+            }
+            .cat {
+                width: 120px; /* Smaller GIFs to fit better */
+            }
+            button {
+                padding: 12px 20px; /* Adjusted for touch */
+                font-size: 14px;
+                min-width: 100px;
+            }
+            #click-overlay {
+                font-size: 24px; /* Smaller overlay text on mobile */
+                padding: 15px;
+            }
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 22px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-110vh); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background music -->
+    <audio id="bg-music" loop>
+        <source src="wish-list.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Click overlay to start music -->
+    <div id="click-overlay" style="
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        display: flex; justify-content: center; align-items: center;
+        font-family: 'Comic Sans MS', cursive; font-size: 28px; color: #ff4b6e;
+        cursor: pointer; z-index: 9999;
+        text-align: center;
+        padding: 20px;
+    ">
+        Click anywhere to start your Valentine’s surprise 💖
+    </div>
+
+    <div class="container">
+        <div class="card" id="card">
+            <img class="cat" src="cute-kitten.gif" alt="cute kitten" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQwIiBoZWlnaHQ9IjE0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmNGI2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgdGV4dC12YW5jaG9yPSJtaWRkbGUiPkN1dGUgS2l0dGVuPC90ZXh0Pjwvc3ZnPg=='">
+            <h1>Hello Loise!</h1>
+            <button onclick="step2()">Click Me 🐾</button>
+        </div>
+    </div>
+
+    <script>
+        const card = document.getElementById("card");
+        const music = document.getElementById("bg-music");
+        const overlay = document.getElementById("click-overlay");
+
+        // Start music after first click
+        overlay.addEventListener('click', () => {
+            music.play().catch(err => {
+                console.log("Autoplay prevented:", err);
+                alert('Music failed to play. Check file path or browser settings.');
+            });
+            overlay.style.display = 'none';
+        }, { once: true });
+
+        // Valentine interactions
+        function step2() {
+            card.innerHTML = `
+                <img class="cat" src="cat-happy.gif" alt="happy cat" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQwIiBoZWlnaHQ9IjE0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmNGI2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgdGV4dC12YW5jaG9yPSJtaWRkbGUiPkhhcHB5IENhdDwvdGV4dD48L3N2Zz4='">
+                <h1>Don't worry, I'm not here to ask you if I can be your Valentine.</h1>
+                <button onclick="step3()">Okay 🐾</button>
+            `;
+        }
+
+        function step3() {
+            card.innerHTML = `
+                <img class="cat" src="crying-cat.gif" alt="crying cat" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQwIiBoZWlnaHQ9IjE0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmNGI2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgdGV4dC12YW5jaG9yPSJtaWRkbGUiPkNyeWluZyBDYXQ8L3RleHQ+PC9zdmc+'">
+                <h1>Nagulat ka ba?</h1>
+                <button onclick="yes()">Yes 😸</button>
+                <button onclick="no()">No 😿</button>
+            `;
+        }
+
+        function no() {
+            card.innerHTML = `
+                <img class="cat" src="matcha-drink.gif" alt="matcha drink" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQwIiBoZWlnaHQ9IjE0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmNGI2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgdGV4dC12YW5jaG9yPSJtaWRkbGUiPk1hdGNoYSBEcmluazwvdGV4dD48L3N2Zz4='">
+                <h1>weh, hindi ka manlang kinabahan?</h1>
+                <button onclick="medyo()">Medyo 🐱</button>
+                <button onclick="hindi()">Hindi ngaaaa 😼</button>
+            `;
+        }
+
+        function medyo() {
+            card.innerHTML = `
+                <img class="cat" src="cute-cat.gif" alt="cute cat" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQwIiBoZWlnaHQ9IjE0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmNGI2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgdGV4dC12YW5jaG9yPSJtaWRkbGUiPkN1dGUgQ2F0PC90ZXh0Pjwvc3ZnPg=='">
+                <h1>MY BADDD</h1>
+                <button onclick="yes()">Click 🐾</button>
+            `;
+        }
+
+        function hindi() {
+            card.innerHTML = `
+                <img class="cat" src="cute-kitten.gif" alt="cute kitten" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQwIiBoZWlnaHQ9IjE0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmNGI2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgdGV4dC12YW5jaG9yPSJtaWRkbGUiPkN1dGUgS2l0dGVuPC90ZXh0Pjwvc3ZnPg=='">
+                <h1>Buti naman, as expected from you</h1>
+                <button onclick="yes()">Click 🐾</button>
+            `;
+        }
+
+        function yes() {
+            card.innerHTML = `
+                <img class="cat" src="strawberry-cute.gif" alt="strawberry cute cat" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQwIiBoZWlnaHQ9IjE0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmNGI2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgdGV4dC12YW5jaG9yPSJtaWRkbGUiPlN0cmF3YmVycnkgQ3V0ZTwvdGV4dD48L3N2Zz4='">
+                <h1>Hehe, anyways I just wanna greet you</h1>
+                <button onclick="go()">Go lang 💌</button>
+                <button onclick="didnt()">You didn't have to 🐱</button>
+            `;
+        }
+
+        function go() {
+            card.innerHTML = `
+                <img class="cat" src="cat-happy.gif" alt="happy cat" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQwIiBoZWlnaHQ9IjE0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmNGI2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgdGV4dC12YW5jaG9yPSJtaWRkbGUiPkhhcHB5IENhdDwvdGV4dD48L3N2Zz4='">
+                <h1>Happy Valentine's Day, Loise!</h1>
+                <p>
+                    Happy Valentines Day, Loise! I just want to tell you how special you are and how much I appreciate you.
+                    Thank you for making my days feel lighter and happier just by being you.
+                    Thank you for being strong, kind, and inspiring, especially sa mga panahong kahit ikaw hirap na hirap na.<br><br>
+
+                    I also just want to thank you for always supporting me — lalo na sa volleyball and as a person.
+                    Malaking bagay yun para sa’kin, kahit minsan hindi ko masabi.
+                    I really appreciate our conversations, especially your simple reminders na kumain na ko HASHSAHSAHHSA.<br><br>
+
+                    Thank you for always listening to my rants, and sa pag-intindi ng mga random thoughts ko.
+                    I hope na hindi ka nagsasawang sumagot sa unending questions ko about you.
+                    I know minsan makulit ako, pero I genuinely enjoy getting to know you more.<br><br>
+
+                    Thank you for everything, Loise!
+                    I'm proud of you for reaching this far and I just want to wish you good luck!
+                    I pray for your success and safety, na sana makamit mo lahat ng pangarap mo while taking care of yourself.
+                    Ingat and stay hydrated WHAHAHHAHAH
+                </p>
+                <img class="cat" src="cute-cat.gif" alt="cute cat" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQwIiBoZWlnaHQ9IjE0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmNGI2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgdGV4dC12YW5jaG9yPSJtaWRkbGUiPkN1dGUgQ2F0PC90ZXh0Pjwvc3ZnPg=='">
+            `;
+        }
+
+        function didnt() { go(); }
+
+        /* hearts animation */
+        setInterval(() => {
+            let h = document.createElement("div");
+            h.className = "heart";
+            h.innerHTML = "❤️";
+            h.style.left = Math.random() * 100 + "vw";
+            h.style.fontSize = Math.random() * 20 + 15 + "px";
+            h.style.animationDuration = Math.random() * 3 + 4 + "s";
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 7000);
+        }, 300);
+    </script>
+
+</body>
+</html>
